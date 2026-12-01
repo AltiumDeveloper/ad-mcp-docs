@@ -3,10 +3,17 @@
 The **Altium Designer MCP Server** is an extension for Altium Designer that lets an AI
 assistant — such as Claude — read and act on the design you currently have open.
 
-What it is, what it can do and what it does not do yet are in the
-[overview](https://www.altium.com/documentation/altium-developer-center/altium-designer/mcp) on Altium Developer
-Center, and the [Quick Start](https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp) gets
-you connected. This site is the reference: every tool, sample prompts, and the guides.
+Without it, an AI chat knows nothing about your board. You would have to describe your circuit in words, or paste in
+netlists and screenshots by hand. With it, you simply ask (which pins of U3 are unconnected, whether any nets are
+driven by two outputs, or to add a comment on R31 explaining that this divider holds the reset pin low) and the
+assistant reads the answer directly out of your live design. It works on the design in front of you, including work
+you have not yet pushed to the workspace, and it runs on your machine: the server is part of Altium Designer, listens
+only to your own PC, and reads only what you have open.
+
+The [overview](https://www.altium.com/documentation/altium-developer-center/altium-designer/mcp) on Altium Developer
+Center has the full picture, including what it does not do yet, and the
+[Quick Start](https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp) gets you connected.
+This site is the reference: every tool, sample prompts, and the guides.
 
 <div className="hero-actions">
 
