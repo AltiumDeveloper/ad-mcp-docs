@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Runs after `docusaurus build`: writes the site's Markdown surface for AI assistants into build/ (https://llmstxt.org).
-//   <route>.md     a Markdown twin of every page (/setup/ → /setup.md, the home page → /index.md),
+//   <route>.md     a Markdown twin of every page (/tools/erc/ → /tools/erc.md, the home page → /index.md),
 //                  from its source with links made absolute; the theme links each page to its twin
 //   llms.txt       the index: every page, by section, with its description (pages.cjs)
 //   llms-full.txt  every twin, concatenated in site order
-//   md-assets/     the images the twins show from elsewhere in the repository (devcenter/images/)
+//   md-assets/     the images the twins show from elsewhere in the repository (none today)
 import { copyFileSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -28,7 +28,7 @@ export function renderIndex(pages, siteUrl) {
     '',
     `> ${tagline}. The Altium Designer MCP Server runs inside Altium Designer and gives an AI client tools to read the compiled schematic, run ERC, read project history and revisions, manage Altium 365 comments, and create schematic symbols.`,
     '',
-    `The introduction and the quick start are on Altium Developer Center (${DEVELOPER_CENTER.docs}). The tool reference lists every tool by name; the guides explain how to get good answers.`,
+    `The introduction is on Altium Developer Center (${DEVELOPER_CENTER.overview}), and so is the Quick Start (${DEVELOPER_CENTER.quickStart}): requirements, installation, connecting an AI client and the first prompts. This site is the reference: the tool reference lists every tool by name; the guides explain how to get good answers.`,
   ];
   for (const section of SECTIONS) {
     lines.push('', `## ${section.label}`, '');

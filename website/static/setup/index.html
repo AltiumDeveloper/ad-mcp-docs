@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- /setup/ was the reference site's setup page, published from November 20, 2026. Setup is now the Altium Designer
+     MCP Quick Start on Altium Developer Center, so this page forwards there, mapping each old section to the matching
+     Quick Start heading (the others go to the top), and #updating to this site's Updating page. website/test/site.test.mjs checks the targets. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Altium Designer MCP Quick Start</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp">
+  <meta http-equiv="refresh" content="0; url=https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp">
+  <script>
+    (function () {
+      var QUICK_START = 'https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp';
+      var SECTIONS = {
+        'what-you-need-before-you-start': 'prerequisites',
+        'install-the-ai-client': 'step-1-install-the-ai-client',
+        'install-the-mcp-server-extension-in-altium-designer': 'step-2-install-the-mcp-server-extension-in-altium-designer',
+        'connect-altium-designer-to-your-ai-client': 'step-3-connect-altium-designer-to-your-ai-client',
+        'check-that-it-works': 'step-4-check-that-it-works'
+      };
+      // Updating is a page of this site, not part of the Quick Start.
+      if (location.hash === '#updating') { location.replace('../updating/'); return; }
+      var target = SECTIONS[location.hash.slice(1)];
+      location.replace(QUICK_START + (target ? '#' + target : ''));
+    })();
+  </script>
+</head>
+<body>
+  <p>Setup is now in the <a href="https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp">Altium Designer MCP Quick Start</a> on Altium Developer Center.</p>
+</body>
+</html>
