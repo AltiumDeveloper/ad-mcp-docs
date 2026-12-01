@@ -12,8 +12,8 @@ import { loadIndex, search } from '../src/search/engine.mjs';
 const require = createRequire(import.meta.url);
 const { DEVELOPER_CENTER, DEVELOPER_CENTER_INBOUND, QUICK_START_ANCHORS, SECTIONS, allPages } = require('../pages.cjs');
 
-// The published page URLs. The Developer Center pages link to them by absolute URL, so they must not move: add to the
-// list, never change or remove an entry.
+// The published page URLs, so a route is never added, moved or removed by accident. The ones the Developer Center pages
+// link to (DEVELOPER_CENTER_INBOUND) never change; remove any other route together with its entry here.
 const PUBLISHED_ROUTES = [
   '/',
   '/sample-prompts/', '/updating/', '/working-with-the-llm/',
@@ -64,15 +64,15 @@ test('pageTitle: the first H1 outside code', () => {
 
 test('absoluteLinks: page links become Markdown-twin URLs, other links and code stay', async () => {
   const pages = await readPages();
-  const setup = pages.find((p) => p.route === '/sample-prompts/');
+  const page = pages.find((p) => p.route === '/sample-prompts/');
   const site = 'https://example.test/site';
   const text = [
-    '[a](./tools/erc.md#ad_schematic_erc_run) [b](#requirements) [c](/glossary/) [d](https://x.test/y)',
-    '<a href="#requirements">e</a> `[f](./symbols.md)`', '```', '[g](./symbols.md)', '```',
+    '[a](./tools/erc.md#ad_schematic_erc_run) [b](#schematic-symbols) [c](/glossary/) [d](https://x.test/y)',
+    '<a href="#schematic-symbols">e</a> `[f](./symbols.md)`', '```', '[g](./symbols.md)', '```',
   ].join('\n');
-  assert.equal(absoluteLinks(text, setup, pages, site), [
-    `[a](${site}/tools/erc.md#ad_schematic_erc_run) [b](${site}/sample-prompts.md#requirements) [c](${site}/glossary.md) [d](https://x.test/y)`,
-    `<a href="${site}/sample-prompts.md#requirements">e</a> \`[f](./symbols.md)\``, '```', '[g](./symbols.md)', '```',
+  assert.equal(absoluteLinks(text, page, pages, site), [
+    `[a](${site}/tools/erc.md#ad_schematic_erc_run) [b](${site}/sample-prompts.md#schematic-symbols) [c](${site}/glossary.md) [d](https://x.test/y)`,
+    `<a href="${site}/sample-prompts.md#schematic-symbols">e</a> \`[f](./symbols.md)\``, '```', '[g](./symbols.md)', '```',
   ].join('\n'));
 });
 

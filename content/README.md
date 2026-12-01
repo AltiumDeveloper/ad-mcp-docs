@@ -15,9 +15,9 @@ one of the two places, and the other links to it.
   exception is the home page, `index.mdx`, which uses the theme's `hero-actions` and `bc-grid` markup.
 - **A new page is added to `website/pages.cjs`,** in its section, and its route to `PUBLISHED_ROUTES` in
   `website/test/site.test.mjs`. A link to an unlisted page fails the build.
-- **Page URLs never change.** The Developer Center pages link to them (`DEVELOPER_CENTER_INBOUND` in
-  `website/pages.cjs`, checked by `npm run build`). Add routes; don't rename or remove them. A
-  page whose content moves elsewhere leaves a redirect behind, as `/setup/` does (`website/static/setup/`).
+- **Routes the Developer Center links to never change** (`DEVELOPER_CENTER_INBOUND` in `website/pages.cjs`, checked
+  by `npm run build`). Remove any other route together with its `PUBLISHED_ROUTES` entry. A page whose content moves
+  elsewhere can leave a redirect behind, as `/setup/` does (`website/static/setup/`).
 - **Links:** relative `.md` links between pages (`./tools/erc.md#ad_schematic_erc_run`); the Developer Center pages by the URLs in `DEVELOPER_CENTER` in
   `website/pages.cjs` (a test enforces it), with a `#fragment` for a Quick Start step
   (`…/quick-starts/ad-mcp#step-3-connect-altium-designer-to-your-ai-client`).
