@@ -133,4 +133,4 @@ is yours to keep working across releases.
 **When your own server still makes sense.** If you need something specific to your flow
 that these tools do not cover, build it — this does not stand in the way, and MCP clients
 talk to several servers at once, so the two coexist. Please also tell us what was missing;
-that is how the list of capabilities grows.
+that is how the [list of capabilities](https://www.altium.com/documentation/altium-developer-center/altium-designer/mcp) grows.

@@ -6,18 +6,41 @@
 // Titles come from each file's `# H1`; everything else Docusaurus needs is here and injected at build time
 // (`frontMatterFor` → markdown.parseFrontMatter in docusaurus.config.js).
 //
-// Page URLs never change once published: the Developer Center pages (devcenter/) link to them by absolute URL, and
-// test/site.test.mjs pins the list.
+// Page URLs never change once published: the Developer Center pages link to them by absolute URL
+// (DEVELOPER_CENTER_INBOUND), and test/site.test.mjs pins the list.
 const path = require('node:path');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 
-// Altium Developer Center. The pages built from devcenter/ (see devcenter/README.md) are not linked yet: add their
-// URLs here (and the sidebar links and page links listed in docs/OPEN-ISSUES.md) once they are published.
+// Altium Developer Center, and its two pages about this server: the overview (what it is, what it can and cannot do)
+// and the Quick Start (requirements, installation, connecting a client, the first prompts). They are maintained on the
+// portal, not in this repository; the reference links to them rather than repeating them, and a test checks that every
+// Developer Center link in content/ is one of these.
 const DEVELOPER_CENTER = {
   home: 'https://developer.altium.com/',
   docs: 'https://www.altium.com/documentation/altium-developer-center',
+  overview: 'https://www.altium.com/documentation/altium-developer-center/altium-designer/mcp',
+  quickStart: 'https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp',
 };
+
+// The links the two Developer Center pages make into this site, as published on December 1, 2026. Those pages live on
+// the portal, so a page moved or a heading renamed here would break them silently: scripts/devcenter-check.mjs checks
+// that each still resolves to a built page and, for a #fragment, to a heading on it. When the portal pages change,
+// update this list from them.
+const DEVELOPER_CENTER_INBOUND = [
+  // overview
+  '/', '/tools/', '/tools/editing/', '/tools/history/', '/security/',
+  '/how-it-works/#what-the-assistant-actually-sees', '/how-it-works/#why-this-rather-than-your-own-mcp-server',
+  // Quick Start
+  '/multiple-instances/', '/sample-prompts/', '/troubleshooting/',
+];
+
+// The Quick Start's heading anchors, as published on December 1, 2026 (the portal makes them with GitHub's slugs). A
+// link from content/ to a Quick Start #fragment, and each target of the /setup/ redirect, must be one of these.
+const QUICK_START_ANCHORS = [
+  'prerequisites', 'step-1-install-the-ai-client', 'step-2-install-the-mcp-server-extension-in-altium-designer',
+  'step-3-connect-altium-designer-to-your-ai-client', 'step-4-check-that-it-works', 'step-5-try-it-now', 'next-steps',
+];
 
 // The sidebar sections, in sidebar order. The home page is a single link; the others are small-caps headings over
 // their pages. `kind` is the search kind (src/search/engine.mjs KINDS). Page `file`s are repository-relative; `route`
@@ -38,8 +61,10 @@ const SECTIONS = [
     label: 'Get started',
     kind: 'guide',
     pages: [
-      { file: 'content/setup.md', route: '/setup/', label: 'Getting started', description: 'Requirements, each supported AI client, configuring a client by hand, experimental tools and updating.' },
+      { href: DEVELOPER_CENTER.overview, label: 'About the server' },
+      { href: DEVELOPER_CENTER.quickStart, label: 'Quick start' },
       { file: 'content/sample-prompts.md', route: '/sample-prompts/', label: 'Try it now', description: 'Twelve prompts to try on a real board, for design review and for schematic symbols.' },
+      { file: 'content/updating.md', route: '/updating/', label: 'Updating', description: 'Installing a new version of the MCP Server extension.' },
     ],
   },
   {
@@ -105,4 +130,6 @@ function frontMatterFor(filePath) {
   return { slug: page.route, sidebar_label: page.label, description: page.description };
 }
 
-module.exports = { REPO_ROOT, DEVELOPER_CENTER, SECTIONS, docId, allPages, frontMatterFor };
+module.exports = {
+  REPO_ROOT, DEVELOPER_CENTER, DEVELOPER_CENTER_INBOUND, QUICK_START_ANCHORS, SECTIONS, docId, allPages, frontMatterFor,
+};

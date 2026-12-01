@@ -2,7 +2,7 @@
 
 > **Off by default, and in development.** These tools exist only when beta features are
 > enabled for your account *and* you tick **Experimental Tools** in the preferences page
-> ([Connect Altium Designer to your AI client](../setup.md#connect-altium-designer-to-your-ai-client)). Names, arguments and
+> ([Step 3: Connect Altium Designer to your AI client](https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp#step-3-connect-altium-designer-to-your-ai-client)). Names, arguments and
 > behaviour can change from release to release, so treat them as a preview: work on a copy
 > of the project, and save before you start.
 

@@ -5,14 +5,17 @@ and the rules for it; read it before you change anything in that folder.
 
 ## The one rule
 
-> **Stable introduction and quick start go to `devcenter/`; everything that changes with a release goes to `content/`.**
+> **The introduction and the Quick Start are on Altium Developer Center; everything else goes to `content/`.**
+
+The [overview](https://www.altium.com/documentation/altium-developer-center/altium-designer/mcp) and the [Quick Start](https://www.altium.com/documentation/altium-developer-center/quick-starts/ad-mcp) are maintained on the portal, not here. The reference links to them
+and never repeats them, and they link into the reference: keep the links listed in `DEVELOPER_CENTER_INBOUND` and the
+Quick Start anchors in `QUICK_START_ANCHORS` (`website/pages.cjs`) in step with the portal pages.
 
 ## Folders
 
 | Folder | What it is for |
 | --- | --- |
 | [`content/`](content/README.md) | The reference site's pages, with their rules, source text and writing style |
-| [`devcenter/`](devcenter/README.md) | The Developer Center pages, and how they are published |
 | [`website/`](website/README.md) | The site build and its checks |
 | [`docs/`](docs/README.md) | Contributing, the security policy, open issues and working plans |
 
